@@ -7,142 +7,249 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <h1 class="logo">🕉️ ISKCON VIP Manager</h1>
-            <div class="datetime-display">
-                <div class="current-time" id="currentTime"></div>
-                <div class="current-date" id="currentDate"></div>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <div class="status-left">
+                    <span class="current-time" id="currentTime"></span>
+                    <span class="current-date" id="currentDate"></span>
+                </div>
+                
+            </div>
+            <div class="status-right">
+                <span>🔇</span>
+                <div class="battery-icon"></div>
             </div>
         </div>
-    </header>
 
-    <!-- Main Dashboard -->
-    <main class="main-content">
-        <!-- Status Overview -->
-        <section class="dashboard-section">
-            <div class="card status-card">
-                <div class="card__header">
-                    <h2>VIP Section Status</h2>
-                    <div class="storage-indicator">
-                        <span class="status status--success">📱 Local Storage</span>
+        <!-- Header -->
+        <div class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <div class="logo-text">ISKCON</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- VIP Section Status -->
+            <div class="section-card">
+                <h2 class="section-title">VIP Section Status</h2>
+                <div class="storage-indicator">
+                    <span class="status status--success">📱 Local Storage</span>
+                </div>
+                
+                <div class="occupancy-display">
+                    <div class="occupancy-numbers">
+                        <span class="current-count" id="currentCount">2</span>
+                        <span class="separator">/</span>
+                        <span class="max-capacity" id="maxCapacity">50</span>
+                    </div>
+                    <div class="occupancy-label">Current Occupancy</div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressFill" style="width: 4%"></div>
+                    <span id="progressPercentage" class="progress-text">4%</span>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalEntries">6</div>
+                        <div class="stat-label">Today's Entries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalExits">4</div>
+                        <div class="stat-label">Today's Exits</div>
                     </div>
                 </div>
-                <div class="card__body">
-                    <div class="occupancy-display">
-                        <div class="occupancy-numbers">
-                            <span class="current-count" id="currentCount">2</span>
-                            <span class="separator">/</span>
-                            <span class="max-capacity" id="maxCapacity">50</span>
+            </div>
+
+            <!-- QR Scanner Section -->
+            <div class="section-card">
+                <h2 class="section-title">QR Code Scanner</h2>
+                <button class="btn btn--primary" id="scanBtn">📱 Scan QR Code</button>
+                
+                <div class="scanner-result" id="scannerResult" style="display: none;">
+                    <div class="booking-item">
+                        <div class="booking-header">
+                            <div>
+                                <div class="booking-title" id="personName">Devotee Name</div>
+                                <div class="booking-date" id="personId">VIP-2024-001</div>
+                            </div>
+                            <div class="booking-time" id="remainingEntries">3 entries left</div>
                         </div>
-                        <div class="occupancy-label">Current Occupancy</div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn--primary" id="checkInBtn">✅ Check In</button>
+                        <button class="btn" id="tempExitBtn">🚻 Temporary Exit</button>
+                        <button class="btn" id="finalExitBtn">🚪 Final Exit</button>
+                        <button class="btn btn--primary" id="reentryBtn" style="display: none;">🔄 Re-entry</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current VIP Bookings -->
+            <div class="section-card">
+                <h2 class="section-title">Current VIP Guests</h2>
+                
+                <div class="booking-item">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-title">Radhika Devi</div>
+                            <div class="booking-date">VIP-2024-001</div>
+                        </div>
+                        <div class="booking-time">Inside</div>
                     </div>
                     <div class="progress-container">
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progressFill"></div>
-                        </div>
-                        <div class="progress-percentage" id="progressPercentage">4%</div>
+                        <div class="progress-bar" style="width: 75%"></div>
                     </div>
-                    
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-number" id="totalEntries">6</div>
-                            <div class="stat-label">Today's Entries</div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-title">Gauranga Devi</div>
+                            <div class="booking-date">VIP-2024-004</div>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number" id="totalExits">4</div>
-                            <div class="stat-label">Today's Exits</div>
-                        </div>
+                        <div class="booking-time">Inside</div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 25%"></div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- QR Scanner Section -->
-        <section class="dashboard-section">
-            <div class="card scanner-card">
-                <div class="card__header">
-                    <h3>QR Code Scanner</h3>
+            <!-- Temporary Exit Tracking -->
+            <div class="section-card">
+                <h2 class="section-title">Temporary Exit Tracking</h2>
+                <div class="temp-exit-count">Current: <span id="tempExitCount">1</span></div>
+
+                <div id="tempExitList">
+                    <!-- JavaScript will populate this -->
                 </div>
-                <div class="card__body">
-                    <button class="btn btn--primary btn--full-width scanner-btn" id="scanBtn">
-                        📱 Scan QR Code
-                    </button>
-                    
-                    <div class="scanner-result" id="scannerResult" style="display: none;">
-                        <div class="person-info">
-                            <div class="person-avatar">👤</div>
-                            <div class="person-details">
-                                <h4 class="person-name" id="personName"></h4>
-                                <div class="person-id" id="personId"></div>
-                                <div class="remaining-entries" id="remainingEntries"></div>
-                            </div>
+                
+                <div class="booking-item">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-title">Krishna Das</div>
+                            <div class="booking-date">Out for 45 min</div>
                         </div>
-                        
-                        <div class="action-buttons">
-                            <button class="btn btn--primary action-btn" id="checkInBtn">✅ Check In</button>
-                            <button class="btn btn--secondary action-btn" id="tempExitBtn">🚻 Temporary Exit</button>
-                            <button class="btn btn--outline action-btn" id="finalExitBtn">🚪 Final Exit</button>
-                            <button class="btn btn--primary action-btn" id="reentryBtn" style="display: none;">🔄 Re-entry</button>
-                        </div>
+                        <div class="booking-time status--warning">⚠️ Long Exit</div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 90%"></div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Temporary Exit Tracking -->
-        <section class="dashboard-section">
-            <div class="card temp-exit-card">
-                <div class="card__header">
-                    <h3>Temporary Exit Tracking</h3>
-                    <span class="temp-exit-count" id="tempExitCount">1</span>
-                </div>
-                <div class="card__body">
-                    <div class="temp-exit-list" id="tempExitList">
-                        <!-- Temporary exit items will be populated by JavaScript -->
-                    </div>
+           <!-- Recent Activities Section (Initially Hidden) -->
+<div class="section-card" id="recentActivitiesSection" style="display: none;">
+    <div class="section-header">
+        <h2 class="section-title">Recent Activities</h2>
+        <button class="btn btn--secondary" id="backupBtn">💾 Backup Data</button>
+    </div>
+    
+    <div class="history-list" id="historyList">
+        <!-- History items will be populated by JavaScript -->
+        <div class="history-item">
+            <div class="history-time">4:05 PM</div>
+            <div class="history-action">
+                <div class="history-icon history-icon--entry">✅</div>
+                <div class="history-details">
+                    <strong>Vrindavan Das</strong> checked in
+                    <div class="history-meta">VIP-2024-005</div>
                 </div>
             </div>
-        </section>
-
-        <!-- Entry History -->
-        <section class="dashboard-section">
-            <div class="card history-card">
-                <div class="card__header">
-                    <h3>Recent Activities</h3>
-                    <button class="btn btn--sm btn--outline" id="backupBtn">💾 Backup Data</button>
-                </div>
-                <div class="card__body">
-                    <div class="history-list" id="historyList">
-                        <!-- History items will be populated by JavaScript -->
-                    </div>
+        </div>
+        
+        <div class="history-item">
+            <div class="history-time">3:45 PM</div>
+            <div class="history-action">
+                <div class="history-icon history-icon--exit">🚻</div>
+                <div class="history-details">
+                    <strong>Krishna Das</strong> temporary exit
+                    <div class="history-meta">VIP-2024-002</div>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+        
+        <div class="history-item">
+            <div class="history-time">3:30 PM</div>
+            <div class="history-action">
+                <div class="history-icon history-icon--entry">✅</div>
+                <div class="history-details">
+                    <strong>Radhika Devi</strong> checked in
+                    <div class="history-meta">VIP-2024-001</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="history-item">
+            <div class="history-time">3:15 PM</div>
+            <div class="history-action">
+                <div class="history-icon history-icon--entry">✅</div>
+                <div class="history-details">
+                    <strong>Gauranga Devi</strong> checked in
+                    <div class="history-meta">VIP-2024-004</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <!-- Modal for scanning animation -->
+
+
+            <!-- Data Management -->
+            <div class="section-card">
+                <h2 class="section-title">Data Management</h2>
+                <div class="action-buttons">
+                    <button class="btn" id="backupBtn">💾 Backup Data</button>
+                    <button class="btn">📊 Export Report</button>
+                    <button class="btn">🔄 Sync Data</button>
+                </div>
+            </div>
+        </div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <div class="nav-items">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📋</div>
+            <span class="nav-label">Activities</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🔖</div>
+            <span class="nav-label">Bookmarks</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">👤</div>
+            <span class="nav-label">Profile</span>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modals (Keep your existing modals) -->
     <div class="modal hidden" id="scanModal">
-        <div class="modal-backdrop" id="modalBackdrop"></div>
         <div class="modal-content">
-            <div class="scanner-animation">
-                <div class="camera-frame">
-                    <div class="scanning-line"></div>
-                    <div class="corner top-left"></div>
-                    <div class="corner top-right"></div>
-                    <div class="corner bottom-left"></div>
-                    <div class="corner bottom-right"></div>
+            <div class="scanner-container">
+                <div class="scanner-frame">
+                    <div class="scanner-line"></div>
                 </div>
                 <p class="scan-instruction">Position QR code within the frame</p>
-                <button class="btn btn--secondary" id="cancelScanBtn">Cancel</button>
+                <button class="btn" id="cancelScanBtn">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- Success/Alert Modal -->
     <div class="modal hidden" id="alertModal">
-        <div class="modal-backdrop" id="alertBackdrop"></div>
         <div class="modal-content alert-content">
             <div class="alert-icon" id="alertIcon">✅</div>
             <h3 class="alert-title" id="alertTitle">Success!</h3>
@@ -150,6 +257,12 @@
             <button class="btn btn--primary" id="alertOkBtn">OK</button>
         </div>
     </div>
+
+    <!-- Backdrops -->
+<div id="alertBackdrop" class="modal-backdrop hidden"></div>
+<div id="modalBackdrop" class="modal-backdrop hidden"></div>
+
+  
 
     <script src="app.js"></script>
 </body>
