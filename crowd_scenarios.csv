@@ -1,0 +1,5 @@
+Event_Type,Expected_VIP_Count,Recommended_Solution,Storage_Needed_MB,Backup_Frequency
+Small Temple Event,50,Local + Hand Stamps,1,End of day
+Festival Day,200,Local + Timed Re-entry,4,Every 4 hours
+Major Celebration,500,Local + Scan-Out System,10,Every 2 hours
+Annual Gathering,1000,Hybrid (Local + Cloud backup),20,Every hour

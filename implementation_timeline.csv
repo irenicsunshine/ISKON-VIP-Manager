@@ -1,0 +1,8 @@
+Phase,Duration (Days),Key Activities
+Planning & Design,7,"Requirements analysis, UI/UX design"
+App Development,21,Mobile app development and testing
+Hardware Procurement,10,"Purchase QR scanners, setup infrastructure"
+System Integration,5,Integrate app with scanning system
+Staff Training,3,Train staff on new procedures
+Testing Phase,7,Test with limited VIP passes
+Go-Live,1,Full system deployment

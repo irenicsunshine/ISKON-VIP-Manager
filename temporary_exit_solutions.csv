@@ -1,0 +1,6 @@
+Method,How_it_Works,Cost_per_Person,Implementation_Ease,Fraud_Prevention
+Timed Re-entry System,Exit and return within 30 minutes = same entry,₹0,Easy,High
+Hand Stamp + QR Verification,Hand stamp for washroom + QR scan on return,₹2,Very Easy,Medium
+Scan-Out/Scan-Back System,"Separate QR scan for exit, different for re-entry",₹5,Medium,High
+Temporary Exit Tokens,"Physical token given at exit, returned on re-entry",₹10,Medium,Medium
+Staff Recognition Protocol,"Staff note entry time, recognize faces for 2-3 hours",₹0,Very Easy,Low
